@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Records - SAP Expiry</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        .sidebar { width: 250px; background: #283593; min-height: 100vh; position: fixed; top: 0; left: 0; padding-top: 20px; }
+        .sidebar h2 { color: white; text-align: center; padding: 15px; font-size: 18px; border-bottom: 1px solid #3949ab; margin-bottom: 20px; }
+        .sidebar a { display: block; color: #c5cae9; text-decoration: none; padding: 13px 25px; font-size: 15px; }
+        .sidebar a:hover, .sidebar a.active { background: #1a237e; color: white; }
+        .user-info { text-align: center; padding: 15px; color: #9fa8da; font-size: 13px; border-bottom: 1px solid #3949ab; margin-bottom: 10px; }
+        .main { margin-left: 250px; padding: 30px; }
+        .topbar { background: white; padding: 15px 25px; border-radius: 10px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .topbar h1 { color: #283593; font-size: 22px; }
+        .logout-btn { background: #ef5350; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .card { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 25px; }
+        .card h2 { color: #283593; margin-bottom: 20px; font-size: 18px; }
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .form-group { }
+        label { display: block; color: #333; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+        input[type="text"], input[type="email"], input[type="number"], input[type="date"] {
+            width: 100%; padding: 10px 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none;
+        }
+        input:focus { border-color: #283593; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #283593; color: white; }
+        .btn-danger { background: #ef5350; color: white; }
+        .btn-warning { background: #ff9800; color: white; }
+        .btn-sm { padding: 6px 12px; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #283593; color: white; padding: 12px 15px; text-align: left; font-size: 13px; }
+        td { padding: 10px 15px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+        tr:hover td { background: #f8f9fa; }
+        .alert { padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; }
+        .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .section-divider { border: none; border-top: 2px solid #e8eaf6; margin: 20px 0; }
+        .interval-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🔔 SAP Expiry<br>Portal</h2>
+    <div class="user-info">
+        👤 <span th:text="${user.username}">Username</span><br>
+        🏢 <span th:text="${user.department != null ? user.department.departmentName : 'N/A'}">Dept</span>
+    </div>
+    <a href="/user/dashboard">📊 Dashboard</a>
+    <a href="/user/records" class="active">📄 My Records</a>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h1>📄 Notification Records</h1>
+        <a href="/logout" class="logout-btn">🚪 Logout</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <!-- Add/Edit Form -->
+    <div class="card">
+        <h2 th:text="${newRecord.recordId != null} ? '✏️ Edit Record' : '➕ Add New Record'">Add New Record</h2>
+        <form th:action="@{/user/records/save}" th:object="${newRecord}" method="post">
+            <input type="hidden" th:field="*{recordId}" />
+            <input type="hidden" th:field="*{createdAt}" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>📦 Software / License Name *</label>
+                    <input type="text" th:field="*{softwareName}" placeholder="e.g. Microsoft Office 365" required />
+                </div>
+                <div class="form-group">
+                    <label>🔢 Quantity</label>
+                    <input type="number" th:field="*{quantity}" placeholder="e.g. 50" />
+                </div>
+                <div class="form-group">
+                    <label>💰 Amount (₹)</label>
+                    <input type="number" step="0.01" th:field="*{amount}" placeholder="e.g. 25000.00" />
+                </div>
+                <div class="form-group">
+                    <label>📅 Start Date</label>
+                    <input type="date" th:field="*{startDate}" />
+                </div>
+                <div class="form-group">
+                    <label>📅 Expiry Date *</label>
+                    <input type="date" th:field="*{expiryDate}" required />
+                </div>
+                <div class="form-group">
+                    <label>📧 Recipient Email (Main) *</label>
+                    <input type="email" th:field="*{recipientEmail}" placeholder="recipient@company.com" required />
+                </div>
+                <div class="form-group">
+                    <label>📧 CC / External Email</label>
+                    <input type="email" th:field="*{ccEmail}" placeholder="cc@company.com" />
+                </div>
+            </div>
+
+            <hr class="section-divider" />
+
+            <h3 style="color:#283593; margin-bottom:15px; font-size:16px;">⏰ Notification Intervals (Days Before Expiry)</h3>
+            <div class="interval-group">
+                <div class="form-group">
+                    <label>🔔 Notification 1 (days before)</label>
+                    <input type="number" th:field="*{notificationDay1}" placeholder="e.g. 30" />
+                </div>
+                <div class="form-group">
+                    <label>🔔 Notification 2 (days before)</label>
+                    <input type="number" th:field="*{notificationDay2}" placeholder="e.g. 15" />
+                </div>
+                <div class="form-group">
+                    <label>🔔 Notification 3 (days before)</label>
+                    <input type="number" th:field="*{notificationDay3}" placeholder="e.g. 5" />
+                </div>
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary">💾 Save Record</button>
+                <a href="/user/records" class="btn btn-danger">✖ Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Records Table -->
+    <div class="card">
+        <h2>📋 All My Records</h2>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Software Name</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Start Date</th>
+                        <th>Expiry Date</th>
+                        <th>Recipient</th>
+                        <th>CC</th>
+                        <th>N1</th>
+                        <th>N2</th>
+                        <th>N3</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${records}">
+                        <td th:text="${r.recordId}"></td>
+                        <td th:text="${r.softwareName}"></td>
+                        <td th:text="${r.quantity}"></td>
+                        <td th:text="${r.amount}"></td>
+                        <td th:text="${r.startDate}"></td>
+                        <td>
+                            <strong th:text="${r.expiryDate}"
+                                    th:style="${r.expiryDate != null && r.expiryDate.isBefore(T(java.time.LocalDate).now().plusDays(30))} ? 'color:#e53935' : 'color:#2e7d32'">
+                            </strong>
+                        </td>
+                        <td th:text="${r.recipientEmail}"></td>
+                        <td th:text="${r.ccEmail}"></td>
+                        <td th:text="${r.notificationDay1 != null ? r.notificationDay1 + 'd' : '-'}"></td>
+                        <td th:text="${r.notificationDay2 != null ? r.notificationDay2 + 'd' : '-'}"></td>
+                        <td th:text="${r.notificationDay3 != null ? r.notificationDay3 + 'd' : '-'}"></td>
+                        <td>
+                            <a th:href="@{/user/records/edit/{id}(id=${r.recordId})}" class="btn btn-warning btn-sm">✏️</a>
+                            <a th:href="@{/user/records/delete/{id}(id=${r.recordId})}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this record?')">🗑️</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(records)}">
+                        <td colspan="12" style="text-align:center; color:#999; padding:30px;">No records yet. Add one above!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

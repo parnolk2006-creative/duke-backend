@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - SAP Expiry</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        .sidebar { width: 250px; background: #1a237e; min-height: 100vh; position: fixed; top: 0; left: 0; padding-top: 20px; }
+        .sidebar h2 { color: white; text-align: center; padding: 15px; font-size: 18px; border-bottom: 1px solid #3949ab; margin-bottom: 20px; }
+        .sidebar a { display: block; color: #c5cae9; text-decoration: none; padding: 13px 25px; font-size: 15px; }
+        .sidebar a:hover, .sidebar a.active { background: #283593; color: white; }
+        .main { margin-left: 250px; padding: 30px; }
+        .topbar { background: white; padding: 15px 25px; border-radius: 10px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .topbar h1 { color: #1a237e; font-size: 22px; }
+        .logout-btn { background: #ef5350; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .card { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); max-width: 700px; }
+        .card h2 { color: #1a237e; margin-bottom: 25px; font-size: 18px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; color: #333; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+        input[type="email"], input[type="text"], textarea { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; outline: none; }
+        input:focus, textarea:focus { border-color: #1a237e; }
+        textarea { min-height: 100px; resize: vertical; font-family: 'Segoe UI', sans-serif; }
+        .btn { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; }
+        .btn-primary { background: #1a237e; color: white; }
+        .alert { padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; }
+        .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🔔 Maintenance<br>Portal</h2>
+    <a href="/admin/dashboard">📊 Dashboard</a>
+    <a href="/admin/departments">🏢 Departments</a>
+    <a href="/admin/users">👤 Users</a>
+    <a href="/admin/templates">📧 Email Templates</a>
+    <a href="/admin/settings" class="active">⚙️ Settings</a>
+    <a href="/admin/logs">📋 Notification Logs</a>
+    <a href="/admin/audit">🔍 Audit Logs</a>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h1>⚙️ Sender Configuration</h1>
+        <a href="/logout" class="logout-btn">🚪 Logout</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <div class="card">
+        <h2>Email Sender Settings</h2>
+        <form th:action="@{/admin/settings/save}" th:object="${settings}" method="post">
+            <input type="hidden" th:field="*{settingId}" />
+            <div class="form-group">
+                <label>📧 Sender Email Address</label>
+                <input type="email" th:field="*{senderEmail}"
+                       placeholder="yourgmail@gmail.com" required />
+            </div>
+            <div class="form-group">
+                <label>✍️ Regards Text</label>
+                <textarea th:field="*{regardsText}"
+                          placeholder="Regards,&#10;SAP Notification Team"></textarea>
+            </div>
+            <div class="form-group">
+                <label>🏢 Address / Footer Text</label>
+                <textarea th:field="*{addressText}"
+                          placeholder="SAP Department&#10;Your Company Name&#10;City, State"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Save Settings</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
