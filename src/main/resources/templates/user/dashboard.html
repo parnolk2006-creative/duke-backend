@@ -6,32 +6,252 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
-        .sidebar { width: 250px; background: #283593; min-height: 100vh; position: fixed; top: 0; left: 0; padding-top: 20px; }
-        .sidebar h2 { color: white; text-align: center; padding: 15px; font-size: 18px; border-bottom: 1px solid #3949ab; margin-bottom: 20px; }
-        .sidebar a { display: block; color: #c5cae9; text-decoration: none; padding: 13px 25px; font-size: 15px; }
-        .sidebar a:hover, .sidebar a.active { background: #1a237e; color: white; }
-        .user-info { text-align: center; padding: 15px; color: #9fa8da; font-size: 13px; border-bottom: 1px solid #3949ab; margin-bottom: 10px; }
-        .main { margin-left: 250px; padding: 30px; }
-        .topbar { background: white; padding: 15px 25px; border-radius: 10px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        .topbar h1 { color: #283593; font-size: 22px; }
-        .logout-btn { background: #ef5350; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
-        .stat-card { background: white; border-radius: 10px; padding: 25px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border-top: 4px solid #283593; }
-        .stat-card h3 { font-size: 36px; color: #283593; font-weight: 700; }
-        .stat-card p { color: #666; font-size: 14px; margin-top: 8px; }
-        .card { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        .card h2 { color: #283593; margin-bottom: 20px; }
-        table { width: 100%; border-collapse: collapse; }
-        th { background: #283593; color: white; padding: 12px 15px; text-align: left; font-size: 14px; }
-        td { padding: 11px 15px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
-        tr:hover td { background: #f8f9fa; }
-        .btn { padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-block; }
-        .btn-primary { background: #283593; color: white; }
-        .expiry-soon { color: #e53935; font-weight: 700; }
-        .expiry-ok { color: #2e7d32; }
+        
+        .sidebar { 
+            width: 250px; 
+            background: #283593; 
+            min-height: 100vh; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            padding-top: 20px; 
+        }
+        
+        .sidebar h2 { 
+            color: white; 
+            text-align: center; 
+            padding: 15px; 
+            font-size: 18px; 
+            border-bottom: 1px solid #3949ab; 
+            margin-bottom: 20px; 
+        }
+        
+        .sidebar a { 
+            display: block; 
+            color: #c5cae9; 
+            text-decoration: none; 
+            padding: 13px 25px; 
+            font-size: 15px; 
+        }
+        
+        .sidebar a:hover, 
+        .sidebar a.active { 
+            background: #1a237e; 
+            color: white; 
+        }
+        
+        .user-info { 
+            text-align: center; 
+            padding: 15px; 
+            color: #9fa8da; 
+            font-size: 13px; 
+            border-bottom: 1px solid #3949ab; 
+            margin-bottom: 10px; 
+        }
+        
+        .main { 
+            margin-left: 250px; 
+            padding: 30px; 
+        }
+        
+        .topbar { 
+            background: white; 
+            padding: 15px 25px; 
+            border-radius: 10px; 
+            margin-bottom: 25px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
+        }
+        
+        .topbar h1 { 
+            color: #283593; 
+            font-size: 22px; 
+        }
+        
+        .logout-btn { 
+            background: #ef5350; 
+            color: white; 
+            border: none; 
+            padding: 8px 18px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            text-decoration: none; 
+            font-size: 14px; 
+        }
+        
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px; 
+            margin-bottom: 30px; 
+        }
+        
+        .stat-card { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 25px; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
+            border-top: 4px solid #283593; 
+        }
+        
+        .stat-card h3 { 
+            font-size: 36px; 
+            color: #283593; 
+            font-weight: 700; 
+        }
+        
+        .stat-card p { 
+            color: #666; 
+            font-size: 14px; 
+            margin-top: 8px; 
+        }
+        
+        .card { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 25px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
+            margin-bottom: 25px; 
+        }
+        
+        .card h2 { 
+            color: #283593; 
+            margin-bottom: 20px; 
+            font-size: 18px; 
+        }
+        
+        .upcoming-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .upcoming-card { 
+            background: linear-gradient(135deg, #ffcdd2, #ffebee);
+            border: 3px solid #ef5350;
+            border-radius: 10px; 
+            padding: 20px; 
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upcoming-card::before {
+            content: "🔴 URGENT";
+            position: absolute;
+            top: -5px;
+            right: 10px;
+            background: #ef5350;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 0 0 0 10px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        
+        .upcoming-card h3 { 
+            color: #b71c1c; 
+            font-size: 18px; 
+            margin-bottom: 10px;
+            margin-top: 15px;
+        }
+        
+        .upcoming-card p { 
+            color: #c62828; 
+            font-size: 14px; 
+            margin: 8px 0;
+            font-weight: 600;
+        }
+        
+        .upcoming-card .expiry-date { 
+            color: #d32f2f; 
+            font-size: 16px; 
+            font-weight: 700;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px solid #ef9a9a;
+        }
+        
+        .days-left { 
+            background: #ef5350; 
+            color: white; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+        }
+        
+        th { 
+            background: #283593; 
+            color: white; 
+            padding: 12px 15px; 
+            text-align: left; 
+            font-size: 14px; 
+        }
+        
+        td { 
+            padding: 11px 15px; 
+            border-bottom: 1px solid #f0f0f0; 
+            font-size: 14px; 
+        }
+        
+        tr:hover td { 
+            background: #f8f9fa; 
+        }
+        
+        .row-urgent {
+            background: #ffebee;
+        }
+        
+        .row-urgent td {
+            color: #b71c1c;
+            font-weight: 600;
+        }
+        
+        .btn { 
+            padding: 8px 16px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 13px; 
+            font-weight: 600; 
+            text-decoration: none; 
+            display: inline-block; 
+        }
+        
+        .btn-primary { 
+            background: #283593; 
+            color: white; 
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state a {
+            color: #283593;
+            text-decoration: none;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
+
 <div class="sidebar">
     <h2>🔔 SAP Expiry<br>Portal</h2>
     <div class="user-info">
@@ -44,58 +264,115 @@
 
 <div class="main">
     <div class="topbar">
-        <h1>Welcome, <span th:text="${user.username}">User</span>!</h1>
+        <h1>Welcome, <span th:text="${user.username}">User</span>! 👋</h1>
         <a href="/logout" class="logout-btn">🚪 Logout</a>
     </div>
 
+    <!-- STATISTICS CARDS -->
     <div class="stats-grid">
         <div class="stat-card">
             <h3 th:text="${totalRecords}">0</h3>
             <p>📄 Total Records</p>
         </div>
-        <div class="stat-card">
-            <h3>0</h3>
-            <p>⚠️ Expiring Soon</p>
+        <div class="stat-card" style="border-top-color: #ef5350;">
+            <h3 th:text="${expiringSoonCount}">0</h3>
+            <p>⚠️ Expiring Soon (30 days)</p>
         </div>
-        <div class="stat-card">
-            <h3>0</h3>
+        <div class="stat-card" style="border-top-color: #d32f2f;">
+            <h3 th:text="${expiredCount}">0</h3>
             <p>❌ Already Expired</p>
         </div>
     </div>
 
+    <!-- TOP 3 UPCOMING NOTIFICATIONS - RED CARDS -->
+    <div class="card" th:if="${!#lists.isEmpty(top3Upcoming)}">
+        <h2>🔴 TOP 3 UPCOMING NOTIFICATIONS (URGENT)</h2>
+        <p style="color: #d32f2f; margin-bottom: 20px; font-weight: 600;">
+            ⚠️ These are your 3 most urgent renewals. Action required soon!
+        </p>
+        
+        <div class="upcoming-list">
+            <div class="upcoming-card" th:each="record : ${top3Upcoming}">
+                <h3 th:text="${record.softwareName}">Software Name</h3>
+                
+                <p>
+                    <strong>📅 Expiry Date:</strong> 
+                    <span th:text="${record.expiryDate}">Date</span>
+                </p>
+                
+                <p>
+                    <strong>📦 Quantity:</strong> 
+                    <span th:text="${record.quantity != null ? record.quantity : 'N/A'}">0</span>
+                </p>
+                
+                <p>
+                    <strong>💰 Amount:</strong> 
+                    <span th:text="${record.amount != null ? '₹' + record.amount : 'N/A'}">N/A</span>
+                </p>
+                
+                <div class="expiry-date">
+                    Days Remaining: 
+                    <span th:text="${#dates.format(record.expiryDate, 'MMM dd, yyyy')}">Date</span>
+                </div>
+                
+                <div class="days-left">
+                    <span>⏳ Action Required!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMPTY STATE IF NO UPCOMING NOTIFICATIONS -->
+    <div class="card" th:if="${#lists.isEmpty(top3Upcoming)}">
+        <div class="empty-state">
+            <p>✅ Great news! No urgent notifications in the next 30 days.</p>
+            <a href="/user/records">View all your records →</a>
+        </div>
+    </div>
+
+    <!-- ALL RECORDS TABLE -->
     <div class="card">
-        <h2>📋 Recent Expiry Records</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Software Name</th>
-                    <th>Expiry Date</th>
-                    <th>Recipient Email</th>
-                    <th>Notification Days</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="r : ${records}">
-                    <td th:text="${r.softwareName}"></td>
-                    <td>
-                        <span th:text="${r.expiryDate}" 
-                              th:class="${r.expiryDate != null && r.expiryDate.isBefore(T(java.time.LocalDate).now().plusDays(30))} ? 'expiry-soon' : 'expiry-ok'"></span>
-                    </td>
-                    <td th:text="${r.recipientEmail}"></td>
-                    <td th:text="${(r.notificationDay1 != null ? r.notificationDay1 + 'd' : '-') + ' / ' + (r.notificationDay2 != null ? r.notificationDay2 + 'd' : '-') + ' / ' + (r.notificationDay3 != null ? r.notificationDay3 + 'd' : '-')}"></td>
-                    <td>
-                        <a th:href="@{/user/records/edit/{id}(id=${r.recordId})}" class="btn btn-primary">✏️ Edit</a>
-                    </td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(records)}">
-                    <td colspan="5" style="text-align:center; color:#999; padding:30px;">
-                        No records yet. <a href="/user/records" style="color:#283593;">Add your first record →</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <h2>📋 All My Records</h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Software Name</th>
+                        <th>Expiry Date</th>
+                        <th>Recipient</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${records}" 
+                        th:classappend="${top3Upcoming.contains(r)} ? 'row-urgent' : ''">
+                        <td th:text="${r.softwareName}"></td>
+                        <td th:text="${r.expiryDate}"></td>
+                        <td th:text="${r.recipientEmail}"></td>
+                        <td>
+                            <span th:if="${r.expiryDate.isBefore(T(java.time.LocalDate).now())}" 
+                                  style="color: #d32f2f; font-weight: 700;">❌ EXPIRED</span>
+                            <span th:else-if="${r.expiryDate.isBefore(T(java.time.LocalDate).now().plusDays(30))}" 
+                                  style="color: #ef5350; font-weight: 700;">🔴 URGENT</span>
+                            <span th:else style="color: #2e7d32;">✅ OK</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/user/records/edit/{id}(id=${r.recordId})}" 
+                               class="btn btn-primary">✏️ Edit</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(records)}">
+                        <td colspan="5" style="text-align: center; padding: 30px; color: #999;">
+                            No records yet. 
+                            <a href="/user/records" style="color: #283593; font-weight: 600;">Create your first record →</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
 </body>
 </html>

@@ -4,123 +4,209 @@
     <meta charset="UTF-8">
     <title>SAP Expiry - Login</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #1a237e, #283593);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: url('/images/login-background.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        
         .login-container {
-            background: white;
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
             padding: 50px 40px;
             width: 400px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
-        .logo {
+        
+        .login-header {
             text-align: center;
             margin-bottom: 30px;
         }
-        .logo h1 {
-            color: #1a237e;
-            font-size: 28px;
+        
+        .login-header h1 {
+            color: #1a1a1a;
+            font-size: 48px;
             font-weight: 700;
+            margin-bottom: 10px;
         }
-        .logo p {
-            color: #666;
-            font-size: 14px;
-            margin-top: 5px;
-        }
+        
         .form-group {
             margin-bottom: 20px;
         }
-        label {
+        
+        .form-group label {
             display: block;
-            color: #333;
+            color: #666666;
             font-weight: 600;
             margin-bottom: 8px;
-            font-size: 14px;
+            font-size: 16px;
         }
-        input[type="text"], input[type="password"] {
+        
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
             width: 100%;
             padding: 12px 15px;
-            border: 2px solid #e0e0e0;
+            border: none;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
+            background: #F5F5F5;
             outline: none;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
         }
-        input[type="text"]:focus, input[type="password"]:focus {
-            border-color: #1a237e;
+        
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            background: #FFFFFF;
+            box-shadow: 0 0 0 2px rgba(156, 39, 176, 0.2);
         }
+        
+        .form-group input::placeholder {
+            color: #CCCCCC;
+        }
+        
         .btn-login {
             width: 100%;
             padding: 13px;
-            background: #1a237e;
+            background: linear-gradient(135deg, #9C27B0, #E91E63);
             color: white;
             border: none;
             border-radius: 8px;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
             margin-top: 10px;
         }
-        .btn-login:hover { background: #283593; }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(156, 39, 176, 0.4);
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .forgot-password a {
+            color: #9C27B0;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
         .alert {
             padding: 12px 15px;
             border-radius: 8px;
             margin-bottom: 20px;
             font-size: 14px;
         }
-        .alert-danger { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
-        .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        
+        .alert-danger {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        
         .footer-text {
             text-align: center;
             margin-top: 25px;
-            color: #999;
+            color: #999999;
             font-size: 12px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-container {
+                width: 90%;
+                max-width: 400px;
+                padding: 30px 20px;
+            }
+            
+            .login-header h1 {
+                font-size: 36px;
+            }
         }
     </style>
 </head>
 <body>
+
 <div class="login-container">
-    <div class="logo">
-        <h1>🔔 SAP Expiry</h1>
-        <p>Notification Management System</p>
+    <div class="login-header">
+        <h1>Login</h1>
     </div>
 
+    <!-- Error Message -->
     <div th:if="${param.error}" class="alert alert-danger">
         ❌ Invalid username or password. Please try again.
     </div>
+    
+    <!-- Logout Message -->
     <div th:if="${param.logout}" class="alert alert-success">
         ✅ You have been logged out successfully.
     </div>
 
+    <!-- Login Form -->
     <form method="post" action="/login">
+        <!-- CSRF Token (for security) -->
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 
+        <!-- Username Field -->
         <div class="form-group">
-            <label for="username">Username / Department ID</label>
-            <input type="text" id="username" name="username"
-                   placeholder="Enter your username" required />
+            <label for="username">Username</label>
+            <input type="text" 
+                   id="username" 
+                   name="username"
+                   placeholder="Enter your username" 
+                   required 
+                   autocomplete="off" />
         </div>
 
+        <!-- Password Field -->
         <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password"
-                   placeholder="Enter your password" required />
+            <input type="password" 
+                   id="password" 
+                   name="password"
+                   placeholder="Enter your password" 
+                   required />
         </div>
 
-        <button type="submit" class="btn-login">Login →</button>
+        <!-- Login Button -->
+        <button type="submit" class="btn-login">LOGIN</button>
     </form>
 
+    <!-- Forgot Password Link -->
+    <div class="forgot-password">
+        <a href="#">Forgot Password?</a>
+    </div>
+
+    <!-- Footer Text -->
     <div class="footer-text">
-        SAP Expiry Notification System &copy; 2026
+        SAP Expiry Notification System © 2026
     </div>
 </div>
+
 </body>
 </html>

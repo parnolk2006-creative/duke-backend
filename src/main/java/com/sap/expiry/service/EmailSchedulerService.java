@@ -33,7 +33,7 @@ public class EmailSchedulerService {
     private JavaMailSender mailSender;
 
     // Runs every day at 8:00 AM
-    @Scheduled(cron = "0 0 8 * * *")
+    @Scheduled(cron = "0 0 10 * * *")  // Runs daily at 8:00 AM
     public void checkAndSendNotifications() {
         System.out.println("=== SCHEDULER RUNNING AT " + LocalDateTime.now() + " ===");
         

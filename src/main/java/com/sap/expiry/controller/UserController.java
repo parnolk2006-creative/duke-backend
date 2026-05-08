@@ -9,8 +9,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/user")
@@ -29,10 +32,39 @@ public class UserController {
     public String dashboard(Model model, Authentication auth) {
         User user = getLoggedInUser(auth);
         if (user == null) return "redirect:/login";
-        List<NotificationRecord> records = recordService.getRecordsByUserId(user.getUserId());
+        
+        // Get all records for this user
+        List<NotificationRecord> allRecords = recordService.getRecordsByUserId(user.getUserId());
+        
+        // Get TOP 3 upcoming notifications (sorted by expiry date - earliest first)
+        List<NotificationRecord> top3Upcoming = allRecords.stream()
+                .filter(r -> r.getExpiryDate() != null)
+                .filter(r -> r.getExpiryDate().isAfter(LocalDate.now()))
+                .sorted(Comparator.comparing(NotificationRecord::getExpiryDate))
+                .limit(3)
+                .collect(Collectors.toList());
+        
+        // Count expired records
+        long expiredCount = allRecords.stream()
+                .filter(r -> r.getExpiryDate() != null)
+                .filter(r -> r.getExpiryDate().isBefore(LocalDate.now()))
+                .count();
+        
+        // Count expiring soon (within 30 days)
+        long expiringSoonCount = allRecords.stream()
+                .filter(r -> r.getExpiryDate() != null)
+                .filter(r -> r.getExpiryDate().isAfter(LocalDate.now()))
+                .filter(r -> r.getExpiryDate().isBefore(LocalDate.now().plusDays(30)))
+                .count();
+        
+        // Add to model
         model.addAttribute("user", user);
-        model.addAttribute("records", records);
-        model.addAttribute("totalRecords", records.size());
+        model.addAttribute("records", allRecords);
+        model.addAttribute("top3Upcoming", top3Upcoming);
+        model.addAttribute("totalRecords", allRecords.size());
+        model.addAttribute("expiringSoonCount", expiringSoonCount);
+        model.addAttribute("expiredCount", expiredCount);
+        
         return "user/dashboard";
     }
 
